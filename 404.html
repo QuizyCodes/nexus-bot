@@ -12,7 +12,7 @@
   <header class="navbar">
     <div class="wrap navbar-inner">
       <a class="brand" href="./" id="home-brand" aria-label="Useful Studios home">
-        <span class="brand-mark studio-mark" aria-hidden="true">U</span>
+        <span class="brand-mark studio-mark" aria-hidden="true"><img src="assets/useful-studios-logo.svg" alt="" id="brand-logo"></span>
         <span class="brand-name">Useful Studios</span>
       </a>
       <a class="btn btn-primary nav-cta" href="https://rootapp.com" target="_blank" rel="noopener noreferrer">Open Root</a>
@@ -33,9 +33,15 @@
   <script>
     (function () {
       var path = location.pathname || "/";
-      var base = (path === "/nexus-bot" || path.indexOf("/nexus-bot/") === 0) ? "/nexus-bot/" : "/";
+      var base = "/";
+      if (path === "/useful-studios" || path.indexOf("/useful-studios/") === 0) {
+        base = "/useful-studios/";
+      } else if (path === "/nexus-bot" || path.indexOf("/nexus-bot/") === 0) {
+        base = "/nexus-bot/";
+      }
       document.getElementById("favicon").href = base + "favicon.svg";
       document.getElementById("stylesheet").href = base + "styles.css";
+      document.getElementById("brand-logo").src = base + "assets/useful-studios-logo.svg";
       document.getElementById("home-brand").href = base;
       document.getElementById("home-link").href = base;
       document.getElementById("privacy-link").href = base + "privacy/";

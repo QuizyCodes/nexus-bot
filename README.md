@@ -2,7 +2,7 @@
 
 Public website for **Useful Studios**, free apps for [Root](https://rootapp.com) created by Quizy.
 
-The repository stays named `nexus-bot` so the existing GitHub Pages and Cloudflare Pages hosts keep working.
+Nexus Bot remains the name of the community bot. This repository is prepared for the GitHub name `useful-studios`. The rename itself is a separate step and is not done by this website change.
 
 ## Pages
 
@@ -21,7 +21,21 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Then open `http://127.0.0.1:4173`.
 
-GitHub Pages serves this repository from `main` at `https://quizycodes.github.io/nexus-bot/`. Relative links keep that `/nexus-bot/` subpath working.
+## Hosting
+
+After the repository is renamed to `useful-studios`, GitHub Pages will serve the site from `main` at:
+
+- `https://quizycodes.github.io/useful-studios/`
+
+Until that rename, the current GitHub Pages URL remains:
+
+- `https://quizycodes.github.io/nexus-bot/`
+
+Cloudflare Pages continues to serve the same build at the site root:
+
+- `https://nexus-bot-53o.pages.dev`
+
+Relative links keep both GitHub Pages subpaths and the Cloudflare root working. The 404 page also detects `/useful-studios/` and `/nexus-bot/`.
 
 ## Static build
 

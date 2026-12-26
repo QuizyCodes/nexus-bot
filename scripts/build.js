@@ -51,7 +51,9 @@ const required = [
   "f1/index.html",
   "f1/privacy/index.html",
   "assets/f1-gallery.png",
-  "assets/f1-logo.webp"
+  "assets/f1-logo.webp",
+  "assets/useful-studios-logo.svg",
+  "assets/useful-studios-logo.png"
 ];
 
 for (const file of required) {
@@ -65,3 +67,5 @@ fs.mkdirSync(dist, { recursive: true });
 copyRecursive(root, dist);
 
 console.log("Built static site into dist/");
+console.log("GitHub Pages path after rename: /useful-studios/");
+console.log("Cloudflare Pages path: /");
