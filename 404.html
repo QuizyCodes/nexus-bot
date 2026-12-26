@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Page not found | Useful Studios</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" id="favicon">
-  <link rel="stylesheet" href="styles.css" id="stylesheet">
+  <link rel="icon" href="favicon.svg?v=45f5072be3" type="image/svg+xml" id="favicon">
+  <link rel="stylesheet" href="styles.css?v=0d3eccc558" id="stylesheet">
 </head>
 <body>
   <header class="navbar">
     <div class="wrap navbar-inner">
       <a class="brand" href="./" id="home-brand" aria-label="Useful Studios home">
-        <span class="brand-mark studio-mark" aria-hidden="true"><img src="assets/useful-studios-logo.svg" alt="" id="brand-logo"></span>
+        <span class="brand-mark studio-mark" aria-hidden="true"><img src="assets/useful-studios-logo.svg?v=dd717ffd30" alt="" id="brand-logo" width="28" height="28"></span>
         <span class="brand-name">Useful Studios</span>
       </a>
       <a class="btn btn-primary nav-cta" href="https://rootapp.com" target="_blank" rel="noopener noreferrer">Open Root</a>
@@ -39,9 +39,9 @@
       } else if (path === "/nexus-bot" || path.indexOf("/nexus-bot/") === 0) {
         base = "/nexus-bot/";
       }
-      document.getElementById("favicon").href = base + "favicon.svg";
-      document.getElementById("stylesheet").href = base + "styles.css";
-      document.getElementById("brand-logo").src = base + "assets/useful-studios-logo.svg";
+      document.getElementById("favicon").href = base + "favicon.svg?v=45f5072be3";
+      document.getElementById("stylesheet").href = base + "styles.css?v=0d3eccc558";
+      document.getElementById("brand-logo").src = base + "assets/useful-studios-logo.svg?v=dd717ffd30";
       document.getElementById("home-brand").href = base;
       document.getElementById("home-link").href = base;
       document.getElementById("privacy-link").href = base + "privacy/";
