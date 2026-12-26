@@ -8,7 +8,7 @@ Nexus Bot remains the name of the community bot.
 
 - `/` — Useful Studios homepage with both apps
 - `/nexus/` — Nexus Bot features, command explorer, setup guide, and FAQ
-- `/f1/` — F1 Tracker preview. The app is coming soon and is not publicly released
+- `/f1/` — F1 Tracker features and Root availability. Listed on Root as Formula One Tracker 0.1.0
 - `/privacy/` — privacy policy for Nexus Bot and this website
 - `/privacy.html` — redirects to the Nexus Bot privacy policy
 - `/privacy/f1/` — privacy policy for F1 Tracker
