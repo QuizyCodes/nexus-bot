@@ -4,18 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Page not found | Nexus Bot</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <title>Page not found | Useful Studios</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" id="favicon">
+  <link rel="stylesheet" href="styles.css" id="stylesheet">
 </head>
 <body>
   <header class="navbar">
     <div class="wrap navbar-inner">
-      <a class="brand" href="/" aria-label="Nexus Bot home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="currentColor"><path fill-rule="evenodd" d="M5 14 50 3 95 14V65L41 96V69H5ZM20 26V54H56V71L80 57V26L50 19Z"/></svg>
-        </span>
-        <span class="brand-name">Nexus Bot</span>
+      <a class="brand" href="./" id="home-brand" aria-label="Useful Studios home">
+        <span class="brand-mark studio-mark" aria-hidden="true"><img src="assets/useful-studios-logo.svg" alt="" id="brand-logo"></span>
+        <span class="brand-name">Useful Studios</span>
       </a>
       <a class="btn btn-primary nav-cta" href="https://rootapp.com" target="_blank" rel="noopener noreferrer">Open Root</a>
     </div>
@@ -24,12 +22,31 @@
     <div>
       <p class="eyebrow">404</p>
       <h1>This page could not be found.</h1>
-      <p class="muted">The link may be outdated. Return to the Nexus Bot homepage or open the privacy policy.</p>
+      <p class="muted">The link may be outdated. Return to Useful Studios or open a privacy policy.</p>
       <div class="hero-actions" style="justify-content:center;margin-top:22px;">
-        <a class="btn btn-primary" href="/">Back home</a>
-        <a class="btn btn-ghost" href="/privacy/">Privacy Policy</a>
+        <a class="btn btn-primary" href="./" id="home-link">Back home</a>
+        <a class="btn btn-ghost" href="privacy/" id="privacy-link">Nexus Privacy</a>
+        <a class="btn btn-ghost" href="privacy/f1/" id="f1-privacy-link">F1 Privacy</a>
       </div>
     </div>
   </main>
+  <script>
+    (function () {
+      var path = location.pathname || "/";
+      var base = "/";
+      if (path === "/useful-studios" || path.indexOf("/useful-studios/") === 0) {
+        base = "/useful-studios/";
+      } else if (path === "/nexus-bot" || path.indexOf("/nexus-bot/") === 0) {
+        base = "/nexus-bot/";
+      }
+      document.getElementById("favicon").href = base + "favicon.svg";
+      document.getElementById("stylesheet").href = base + "styles.css";
+      document.getElementById("brand-logo").src = base + "assets/useful-studios-logo.svg";
+      document.getElementById("home-brand").href = base;
+      document.getElementById("home-link").href = base;
+      document.getElementById("privacy-link").href = base + "privacy/";
+      document.getElementById("f1-privacy-link").href = base + "privacy/f1/";
+    })();
+  </script>
 </body>
 </html>
