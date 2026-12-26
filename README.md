@@ -1,11 +1,17 @@
-# Nexus Bot
+# Useful Studios
 
-Landing page and command explorer for **Nexus Bot**, the all-in-one community bot for [Root](https://rootapp.com), created by Quizy.
+Public website for **Useful Studios**, free apps for [Root](https://rootapp.com) created by Quizy.
+
+The repository stays named `nexus-bot` so the existing GitHub Pages and Cloudflare Pages hosts keep working.
 
 ## Pages
 
-- `/` — features, command explorer, setup guide, and FAQ
+- `/` — Useful Studios homepage with both apps
+- `/nexus/` — Nexus Bot features, command explorer, setup guide, and FAQ
+- `/f1/` — F1 Tracker preview. The app is coming soon and is not publicly released
 - `/privacy/` — privacy policy for Nexus Bot and this website
+- `/privacy.html` — redirects to the Nexus Bot privacy policy
+- `/privacy/f1/` — privacy policy for F1 Tracker
 
 ## Local preview
 
@@ -14,6 +20,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 Then open `http://127.0.0.1:4173`.
+
+GitHub Pages serves this repository from `main` at `https://quizycodes.github.io/nexus-bot/`. Relative links keep that `/nexus-bot/` subpath working.
 
 ## Static build
 
@@ -31,3 +39,5 @@ Cloudflare Pages settings:
 ## Credits
 
 Created by [Quizy](https://x.com/Quizyhey) (`@Quizyhey` on X, `QuizyCodes` on GitHub).
+
+F1 Tracker is an unofficial fan app and is not affiliated with Formula 1. Original idea: emoon.

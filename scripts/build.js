@@ -7,39 +7,61 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 
-const files = [
-  "index.html",
-  "styles.css",
-  "motion.js",
-  "script.js",
-  "favicon.svg",
-  "robots.txt",
-  "404.html",
-  "_redirects",
-  "privacy.html",
-  "privacy/index.html",
-];
+const skip = new Set([
+  ".git",
+  "dist",
+  "node_modules",
+  "scripts",
+  "package.json",
+  "package-lock.json",
+  "README.md",
+  ".gitignore"
+]);
 
-function copyFile(rel) {
-  const from = path.join(root, rel);
-  const to = path.join(dist, rel);
-  if (!fs.existsSync(from)) {
-    throw new Error("Missing required file: " + rel);
+function copyRecursive(from, to) {
+  const stat = fs.statSync(from);
+  if (stat.isDirectory()) {
+    fs.mkdirSync(to, { recursive: true });
+    for (const entry of fs.readdirSync(from)) {
+      if (from === root && skip.has(entry)) continue;
+      copyRecursive(path.join(from, entry), path.join(to, entry));
+    }
+    return;
   }
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.copyFileSync(from, to);
 }
 
+const required = [
+  "index.html",
+  "styles.css",
+  "motion.js",
+  "script.js",
+  "site.js",
+  "favicon.svg",
+  "robots.txt",
+  "404.html",
+  "_redirects",
+  ".nojekyll",
+  "privacy.html",
+  "privacy/index.html",
+  "privacy/f1/index.html",
+  "privacy/nexus/index.html",
+  "nexus/index.html",
+  "f1/index.html",
+  "f1/privacy/index.html",
+  "assets/f1-gallery.png",
+  "assets/f1-logo.webp"
+];
+
+for (const file of required) {
+  if (!fs.existsSync(path.join(root, file))) {
+    throw new Error("Missing required file: " + file);
+  }
+}
+
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
-
-for (const file of files) {
-  copyFile(file);
-}
-
-const og = path.join(root, "og.jpg");
-if (fs.existsSync(og)) {
-  fs.copyFileSync(og, path.join(dist, "og.jpg"));
-}
+copyRecursive(root, dist);
 
 console.log("Built static site into dist/");

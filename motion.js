@@ -381,7 +381,7 @@
 
   function boot() {
     document.querySelectorAll(".btn, .lang-pill, .filter-tab, .faq-trigger, .nav-toggle, .icon-link").forEach(bindPress);
-    document.querySelectorAll(".card, .mini-card").forEach(bindCardDepth);
+    document.querySelectorAll(".card, .mini-card, .app-card, .feature-tile").forEach(bindCardDepth);
     setupFaq();
     mobileNav = setupMobileNavMotion();
   }
