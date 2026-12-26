@@ -53,7 +53,8 @@ const required = [
   "assets/f1-gallery.png",
   "assets/f1-logo.webp",
   "assets/useful-studios-logo.svg",
-  "assets/useful-studios-logo.png"
+  "assets/useful-studios-logo.png",
+  "asset-versions.json"
 ];
 
 for (const file of required) {

@@ -2,7 +2,7 @@
 
 Public website for **Useful Studios**, free apps for [Root](https://rootapp.com) created by Quizy.
 
-Nexus Bot remains the name of the community bot. This repository is prepared for the GitHub name `useful-studios`. The rename itself is a separate step and is not done by this website change.
+Nexus Bot remains the name of the community bot.
 
 ## Pages
 
@@ -23,23 +23,21 @@ Then open `http://127.0.0.1:4173`.
 
 ## Hosting
 
-After the repository is renamed to `useful-studios`, GitHub Pages will serve the site from `main` at:
+GitHub Pages serves this repository from `main` at:
 
 - `https://quizycodes.github.io/useful-studios/`
 
-Until that rename, the current GitHub Pages URL remains:
-
-- `https://quizycodes.github.io/nexus-bot/`
-
-Cloudflare Pages continues to serve the same build at the site root:
+Cloudflare Pages serves the same build at the site root:
 
 - `https://nexus-bot-53o.pages.dev`
 
-Relative links keep both GitHub Pages subpaths and the Cloudflare root working. The 404 page also detects `/useful-studios/` and `/nexus-bot/`.
+GitHub Pages sends `Cache-Control: max-age=600`. CSS, JavaScript, and image URLs include a content hash query string so a normal reload picks up the current files after an update. `npm run build` refreshes those hashes. Because GitHub Pages publishes the repository files directly, commit the updated HTML and `asset-versions.json` after changing cached assets.
+
+Relative links keep the `/useful-studios/` GitHub Pages subpath and the Cloudflare root working. The 404 page also detects `/useful-studios/`.
 
 ## Static build
 
-The site is plain HTML, CSS, and JavaScript. `npm run build` copies the deployable files into `dist/`, which can be published to Cloudflare Pages or any static host.
+The site is plain HTML, CSS, and JavaScript. `npm run build` refreshes asset hashes and copies the deployable files into `dist/`, which can be published to Cloudflare Pages or any static host.
 
 ```bash
 npm run build
